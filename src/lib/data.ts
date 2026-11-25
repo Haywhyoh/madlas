@@ -834,7 +834,12 @@ export const workshopMachines: WorkshopMachine[] = [
     name: "Rolling Machine",
     capacity: "1–6 mm",
     description: "Rolls steel plate from 1 mm to 6 mm.",
-    images: [],
+    images: [
+      {
+        src: "/images/rolling_machine.jpeg",
+        alt: "Grey plate rolling machine with two long rollers in the workshop yard",
+      },
+    ],
   },
   {
     slug: "bending-machine",

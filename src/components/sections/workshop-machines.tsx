@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Cylinder, Drill, type LucideIcon } from "lucide-react";
+import { Drill, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,6 @@ import { workshopMachines, type WorkshopMachine } from "@/lib/data";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
 const placeholderIcons: Partial<Record<WorkshopMachine["slug"], LucideIcon>> = {
-  "rolling-machine": Cylinder,
   "drilling-machine": Drill,
 };
 
@@ -31,7 +30,7 @@ export function WorkshopMachines() {
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {workshopMachines.map((machine) => {
-            const PlaceholderIcon = placeholderIcons[machine.slug] ?? Cylinder;
+            const PlaceholderIcon = placeholderIcons[machine.slug] ?? Drill;
             return (
               <li
                 key={machine.slug}
