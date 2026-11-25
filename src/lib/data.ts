@@ -824,6 +824,7 @@ export type WorkshopMachine = {
   /** Capacity shown on the card, as given for this machine. */
   capacity: string;
   description: string;
+  images: WorkImage[];
 };
 
 /** Plate machines people can come to the Ilepa workshop and borrow. */
@@ -833,36 +834,66 @@ export const workshopMachines: WorkshopMachine[] = [
     name: "Rolling Machine",
     capacity: "1–6 mm",
     description: "Rolls steel plate from 1 mm to 6 mm.",
+    images: [],
   },
   {
     slug: "bending-machine",
     name: "Bending Machine",
     capacity: "1–12 mm",
     description: "Bends steel plate from 1 mm to 12 mm.",
+    images: [
+      {
+        src: "/images/bending_machine-1-2.5mm.jpeg",
+        alt: "Grey press brake for bending steel plate in the Ilepa workshop yard",
+      },
+    ],
   },
   {
     slug: "dishing-machine",
     name: "Dishing Machine",
     capacity: "All covers",
     description: "Dishes all covers.",
+    images: [
+      {
+        src: "/images/dishing_machine.jpeg",
+        alt: "Grey dishing machine with forming rollers in the workshop yard",
+      },
+    ],
   },
   {
     slug: "cutting-machine",
     name: "Cutting Machine",
     capacity: "1–6 mm",
     description: "Cuts steel plate from 1 mm to 6 mm.",
+    images: [
+      {
+        src: "/images/cutting_machine-1-2.5.jpeg",
+        alt: "Grey guillotine shear for cutting steel plate",
+      },
+    ],
   },
   {
     slug: "drilling-machine",
     name: "Drilling Machine",
     capacity: "All sizes",
     description: "Drills all sizes.",
+    images: [],
   },
   {
     slug: "punching-machine",
     name: "Punching Machine",
     capacity: "All sizes",
-    description: "Punches all sizes.",
+    description: "Punches all sizes. Also punches and cuts plate, angle, and rod from 1 mm to 16 mm.",
+    images: [
+      {
+        src: "/images/punching_machine.jpeg",
+        alt: "Green mechanical punching press in the workshop",
+      },
+      {
+        src: "/images/punching_and_cutting_of_plate-angle_rod_1mm-16mm.jpeg",
+        alt: "Blue ironworker that punches and cuts plate, angle, and rod",
+      },
+    ],
   },
 ];
 
@@ -1248,6 +1279,6 @@ export const faqs: Faq[] = [
   {
     question: "Can I borrow a machine for my own project?",
     answer:
-      "Yes. Come to the Ilepa workshop and borrow a rolling machine (1–6 mm), bending machine (1–12 mm), dishing machine for all covers, cutting machine (1–6 mm), drilling machine, or punching machine. Photos of the machines are coming soon — message us to arrange a time.",
+      "Yes. Come to the Ilepa workshop and borrow a rolling machine (1–6 mm), bending machine (1–12 mm), dishing machine for all covers, cutting machine (1–6 mm), drilling machine, or punching machine. Message us to arrange a time.",
   },
 ];
