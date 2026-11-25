@@ -37,7 +37,7 @@ export function WorkshopMachines() {
                 id={machine.slug}
                 className="scroll-mt-28 flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-cream"
               >
-                <div className="relative aspect-[16/10] overflow-hidden bg-ink">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#e7e2d8]">
                   {machine.images.length > 0 ? (
                     <div
                       className={`grid h-full ${machine.images.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}
@@ -48,7 +48,7 @@ export function WorkshopMachines() {
                             src={image.src}
                             alt={image.alt}
                             fill
-                            className="object-cover"
+                            className="object-contain"
                             sizes={
                               machine.images.length > 1
                                 ? "(max-width: 640px) 50vw, 16vw"
