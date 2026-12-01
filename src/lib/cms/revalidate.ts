@@ -6,8 +6,12 @@ const projectPaths = ["/", "/projects"];
 const machinePaths = ["/", "/services", "/contact"];
 
 function revalidate(paths: string[]) {
-  for (const path of paths) {
-    revalidatePath(path);
+  try {
+    for (const path of paths) {
+      revalidatePath(path);
+    }
+  } catch {
+    // Outside a Next.js request (e.g. seed script) there is no cache store.
   }
 }
 

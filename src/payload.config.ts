@@ -36,7 +36,10 @@ export default buildConfig({
       url: process.env.DATABASE_URL || "file:./data/madlas.db",
     },
     // Dev: auto-push. Prod: apply committed migrations on boot.
-    push: process.env.NODE_ENV !== "production",
+    // Set PAYLOAD_PUSH=0 to skip push when the local SQLite schema is already current.
+    push:
+      process.env.NODE_ENV !== "production" &&
+      process.env.PAYLOAD_PUSH !== "0",
     prodMigrations: migrations,
   }),
   sharp,
