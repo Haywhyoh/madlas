@@ -5,14 +5,15 @@ import {
   type Project as SiteProject,
 } from "@/lib/data";
 import type { Project as PayloadProject } from "@/payload-types";
-import { getMediaUrl } from "./media";
+import { resolveImageUrl } from "./media";
 
 function mapProject(doc: PayloadProject): SiteProject {
-  const image =
-    getMediaUrl(typeof doc.image === "object" ? doc.image : null) ||
-    "/images/tanker-trailer-red-side-landing-legs.jpg";
-
   const staticMatch = staticProjects.find((project) => project.slug === doc.slug);
+  const image =
+    resolveImageUrl(
+      typeof doc.image === "object" ? doc.image : null,
+      staticMatch?.image,
+    ) || "/images/tanker-trailer-red-side-landing-legs.jpg";
 
   return {
     title: doc.title,

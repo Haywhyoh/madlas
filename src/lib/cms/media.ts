@@ -16,10 +16,31 @@ export function getMediaUrl(
   }
 
   if (media.filename) {
-    return `/media/${media.filename}`;
+    return `/api/media/file/${media.filename}`;
   }
 
   return undefined;
+}
+
+/**
+ * Prefer a bundled `/images/...` asset when the CMS file is the seeded original.
+ * Seeded media can go missing from the Docker volume while public/images stays in the image.
+ */
+export function resolveImageUrl(
+  media: number | string | MediaDoc | null | undefined,
+  staticUrl?: string,
+): string | undefined {
+  const cmsUrl = getMediaUrl(media);
+  const filename =
+    media && typeof media === "object" && typeof media.filename === "string"
+      ? media.filename
+      : undefined;
+
+  if (staticUrl && filename && staticUrl.endsWith(`/${filename}`)) {
+    return staticUrl;
+  }
+
+  return cmsUrl || staticUrl;
 }
 
 export function getMediaAlt(

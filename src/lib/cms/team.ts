@@ -6,18 +6,20 @@ import {
   type TeamMember,
 } from "@/lib/data";
 import type { Team as PayloadTeam } from "@/payload-types";
-import { getMediaUrl } from "./media";
+import { resolveImageUrl } from "./media";
 
 function mapTeamMember(doc: PayloadTeam): TeamMember {
   const staticMatch = staticTeam.find((member) => member.name === doc.name);
-  const cmsImage = getMediaUrl(typeof doc.photo === "object" ? doc.photo : null);
+  const image = resolveImageUrl(
+    typeof doc.photo === "object" ? doc.photo : null,
+    staticMatch?.image,
+  );
 
   return {
     name: doc.name,
     role: doc.role,
     initials: doc.initials,
-    // Prefer CMS media; fall back to seeded /images paths when upload files are missing.
-    image: cmsImage || staticMatch?.image,
+    image,
     imagePosition: doc.imagePosition || staticMatch?.imagePosition || undefined,
     featured: Boolean(doc.featured),
   };

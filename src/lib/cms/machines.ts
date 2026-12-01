@@ -5,19 +5,29 @@ import {
   type WorkshopMachine,
 } from "@/lib/data";
 import type { Machine as PayloadMachine } from "@/payload-types";
-import { getMediaAlt, getMediaUrl } from "./media";
+import { getMediaAlt, resolveImageUrl } from "./media";
 
 function mapMachine(doc: PayloadMachine): WorkshopMachine {
   const staticMatch = staticMachines.find((machine) => machine.slug === doc.slug);
+  const staticByName = new Map(
+    (staticMatch?.images ?? []).map((image) => {
+      const filename = image.src.split("/").pop() || image.src;
+      return [filename, image] as const;
+    }),
+  );
+
   const cmsImages =
     doc.images
       ?.map((row) => {
         const media = typeof row.image === "object" ? row.image : null;
-        const src = getMediaUrl(media);
+        const filename =
+          media && typeof media.filename === "string" ? media.filename : undefined;
+        const staticImage = filename ? staticByName.get(filename) : undefined;
+        const src = resolveImageUrl(media, staticImage?.src);
         if (!src) return null;
         return {
           src,
-          alt: getMediaAlt(media, doc.name),
+          alt: getMediaAlt(media, staticImage?.alt || doc.name),
         };
       })
       .filter((image): image is NonNullable<typeof image> => Boolean(image)) ??
