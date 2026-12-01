@@ -11,7 +11,7 @@ const placeholderIcons: Partial<Record<WorkshopMachine["slug"], LucideIcon>> = {
 };
 
 const hireMessage =
-  "Hello Madlas Global, I would like to borrow a workshop machine for my project.";
+  "Hello Madlas Global, I would like to rent a workshop machine for my project.";
 
 export function WorkshopMachines() {
   return (
@@ -20,8 +20,8 @@ export function WorkshopMachines() {
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             eyebrow="Workshop Hire"
-            title="Borrow a Machine for Your Project"
-            description="Come to the Ilepa workshop and borrow a machine for your own steelwork."
+            title="Rent a Machine for Your Project"
+            description="Come to the Ilepa workshop and rent a machine for your own steelwork."
           />
           <div className="hidden shrink-0 sm:block">
             <Button href={whatsappUrl(hireMessage)}>Book a Machine</Button>

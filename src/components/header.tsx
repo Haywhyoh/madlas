@@ -125,7 +125,7 @@ export function Header() {
                         >
                           <span>
                             <span className="block font-display text-sm font-bold text-cream">
-                              Borrow a workshop machine
+                              Rent a workshop machine
                             </span>
                             <span className="mt-1 block text-xs font-normal normal-case tracking-normal text-cream/50">
                               Rolling, bending, dishing, cutting, drilling, and punching
@@ -243,7 +243,7 @@ export function Header() {
                           onClick={() => setOpen(false)}
                           className="rounded-md px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-gold hover:bg-gold/5"
                         >
-                          Borrow a Workshop Machine →
+                          Rent a Workshop Machine →
                         </Link>
                         <Link
                           href="/services"

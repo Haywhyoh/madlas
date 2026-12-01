@@ -25,7 +25,7 @@ export const metadata: Metadata = buildMetadata({
       ...service.secondaryKeywords,
     ]),
     ...workshopMachines.map((machine) => `${machine.name} hire Nigeria`),
-    "borrow plate rolling machine",
+    "rent plate rolling machine",
     "workshop machine hire Ogun State",
   ],
 });
@@ -86,7 +86,7 @@ export default function ServicesPage() {
           serviceJsonLd({
             name: "Workshop Machine Hire",
             description:
-              "Come to the Ilepa workshop and borrow a rolling machine (1–6 mm), bending machine (1–12 mm), dishing machine for all covers, cutting machine (1–6 mm), drilling machine, or punching machine for your own project.",
+              "Come to the Ilepa workshop and rent a rolling machine (1–6 mm), bending machine (1–12 mm), dishing machine for all covers, cutting machine (1–6 mm), drilling machine, or punching machine for your own project.",
             path: "/services#workshop-machines",
           })
         )}
@@ -95,7 +95,7 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Our Services"
         title="Steel Fabrication Services Across Nigeria"
-        description="Madlas Global fabricates fuel tankers, storage tanks, steel structures, filling stations, truck bodies, and elevated water-tank towers, then erects them for companies in 20+ states. You can also come to the Ilepa workshop and borrow our plate machines for your own project."
+        description="Madlas Global fabricates fuel tankers, storage tanks, steel structures, filling stations, truck bodies, and elevated water-tank towers, then erects them for companies in 20+ states. You can also come to the Ilepa workshop and rent our plate machines for your own project."
         crumb="Services"
       />
 

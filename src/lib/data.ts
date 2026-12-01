@@ -827,7 +827,7 @@ export type WorkshopMachine = {
   images: WorkImage[];
 };
 
-/** Plate machines people can come to the Ilepa workshop and borrow. */
+/** Plate machines people can come to the Ilepa workshop and rent. */
 export const workshopMachines: WorkshopMachine[] = [
   {
     slug: "rolling-machine",
@@ -1282,8 +1282,8 @@ export const faqs: Faq[] = [
       "Yes. We fabricate in the Ogun State workshop and our crews erect frames, canopies, roofs, and towers on site.",
   },
   {
-    question: "Can I borrow a machine for my own project?",
+    question: "Can I rent a machine for my own project?",
     answer:
-      "Yes. Come to the Ilepa workshop and borrow a rolling machine (1–6 mm), bending machine (1–12 mm), dishing machine for all covers, cutting machine (1–6 mm), drilling machine, or punching machine. Message us to arrange a time.",
+      "Yes. Come to the Ilepa workshop and rent a rolling machine (1–6 mm), bending machine (1–12 mm), dishing machine for all covers, cutting machine (1–6 mm), drilling machine, or punching machine. Message us to arrange a time.",
   },
 ];

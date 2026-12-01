@@ -130,7 +130,7 @@ export function ContactForm() {
                 <option key={service.slug}>{service.title}</option>
               ))}
             </optgroup>
-            <optgroup label="Borrow a workshop machine">
+            <optgroup label="Rent a workshop machine">
               {workshopMachines.map((machine) => (
                 <option key={machine.slug}>
                   {machine.name} ({machine.capacity})
