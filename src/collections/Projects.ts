@@ -73,6 +73,63 @@ export const Projects: CollectionConfig = {
       type: "upload",
       relationTo: "media",
       required: true,
+      displayPreview: true,
+      admin: {
+        description: "Cover image used on cards and as the main project photo.",
+      },
+    },
+    {
+      name: "gallery",
+      type: "array",
+      labels: {
+        singular: "Image",
+        plural: "Gallery Images",
+      },
+      admin: {
+        description: "Extra photos shown on the project detail page.",
+      },
+      fields: [
+        {
+          name: "image",
+          type: "upload",
+          relationTo: "media",
+          required: true,
+          displayPreview: true,
+        },
+        {
+          name: "caption",
+          type: "text",
+        },
+      ],
+    },
+    {
+      name: "videos",
+      type: "array",
+      labels: {
+        singular: "Video",
+        plural: "Videos",
+      },
+      admin: {
+        description: "YouTube videos for this project. Paste a normal YouTube link.",
+      },
+      fields: [
+        {
+          name: "url",
+          type: "text",
+          required: true,
+          admin: {
+            description:
+              "YouTube watch, share, shorts, or embed URL (e.g. https://www.youtube.com/watch?v=…).",
+          },
+        },
+        {
+          name: "title",
+          type: "text",
+          admin: {
+            description: "Optional label shown above the video.",
+          },
+        },
+      ],
     },
     {
       name: "order",

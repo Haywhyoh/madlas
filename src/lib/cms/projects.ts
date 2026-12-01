@@ -3,9 +3,12 @@ import config from "@payload-config";
 import {
   projects as staticProjects,
   type Project as SiteProject,
+  type ProjectGalleryImage,
+  type ProjectVideo,
 } from "@/lib/data";
 import type { Project as PayloadProject } from "@/payload-types";
-import { resolveImageUrl } from "./media";
+import { getMediaAlt, resolveImageUrl } from "./media";
+import { getYoutubeId } from "@/lib/youtube";
 
 function mapProject(doc: PayloadProject): SiteProject {
   const staticMatch = staticProjects.find((project) => project.slug === doc.slug);
@@ -14,6 +17,27 @@ function mapProject(doc: PayloadProject): SiteProject {
       typeof doc.image === "object" ? doc.image : null,
       staticMatch?.image,
     ) || "/images/tanker-trailer-red-side-landing-legs.jpg";
+
+  const gallery: ProjectGalleryImage[] = [];
+  for (const row of doc.gallery ?? []) {
+    const media = typeof row.image === "object" ? row.image : null;
+    const src = resolveImageUrl(media);
+    if (!src) continue;
+    gallery.push({
+      src,
+      alt: getMediaAlt(media, doc.title),
+      ...(row.caption ? { caption: row.caption } : {}),
+    });
+  }
+
+  const videos: ProjectVideo[] = [];
+  for (const row of doc.videos ?? []) {
+    if (!row.url || !getYoutubeId(row.url)) continue;
+    videos.push({
+      url: row.url,
+      ...(row.title ? { title: row.title } : {}),
+    });
+  }
 
   return {
     title: doc.title,
@@ -24,6 +48,8 @@ function mapProject(doc: PayloadProject): SiteProject {
     year: doc.year,
     summary: doc.summary,
     image,
+    gallery,
+    videos,
   };
 }
 

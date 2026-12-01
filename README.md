@@ -59,7 +59,7 @@ Editable in Payload admin:
 | Collection | Used on |
 | --- | --- |
 | **Team** | `/team`, homepage & about leadership strip |
-| **Projects** | `/projects`, homepage & services showcase |
+| **Projects** | `/projects`, homepage & services showcase (cover image, gallery photos, YouTube videos) |
 | **Machines** | Homepage workshop hire section |
 | **Media** | Photos for team, projects, and machines |
 

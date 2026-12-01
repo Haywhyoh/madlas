@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/icons/icon";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/sections/cta-banner";
+import { YoutubeEmbed } from "@/components/youtube-embed";
 import { getProjectBySlug, getProjects, getProjectsByService } from "@/lib/cms/projects";
 import { getServiceBySlug, getServiceLabel } from "@/lib/service-options";
 import { whatsappUrl } from "@/lib/site-config";
@@ -120,6 +121,47 @@ export default async function ProjectDetailPage({
                 sizes="(max-width: 1024px) 100vw, 65vw"
               />
             </div>
+
+            {project.gallery && project.gallery.length > 0 ? (
+              <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                {project.gallery.map((item) => (
+                  <figure
+                    key={item.src}
+                    className="overflow-hidden rounded-2xl border border-ink/10 bg-white"
+                  >
+                    <div className="relative aspect-[4/3]">
+                      <Image
+                        src={item.src}
+                        alt={item.alt}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 32vw"
+                      />
+                    </div>
+                    {item.caption ? (
+                      <figcaption className="px-4 py-3 text-sm text-ink/65">
+                        {item.caption}
+                      </figcaption>
+                    ) : null}
+                  </figure>
+                ))}
+              </div>
+            ) : null}
+
+            {project.videos && project.videos.length > 0 ? (
+              <div className="mt-10 space-y-8">
+                <h2 className="font-display text-2xl font-bold text-ink">
+                  Project Videos
+                </h2>
+                {project.videos.map((video) => (
+                  <YoutubeEmbed
+                    key={video.url}
+                    url={video.url}
+                    title={video.title}
+                  />
+                ))}
+              </div>
+            ) : null}
 
             <h2 className="mt-10 font-display text-2xl font-bold text-ink">
               Project Overview

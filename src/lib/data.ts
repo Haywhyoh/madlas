@@ -1094,6 +1094,17 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
+export type ProjectGalleryImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+};
+
+export type ProjectVideo = {
+  url: string;
+  title?: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -1103,7 +1114,12 @@ export type Project = {
   location: string;
   year: string;
   summary: string;
+  /** Cover image for cards and listings. */
   image: string;
+  /** Extra photos on the project detail page. */
+  gallery?: ProjectGalleryImage[];
+  /** YouTube links shown as embeds on the project detail page. */
+  videos?: ProjectVideo[];
 };
 
 export const projects: Project[] = [

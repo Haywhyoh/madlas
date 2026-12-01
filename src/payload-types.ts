@@ -228,7 +228,36 @@ export interface Project {
   location: string;
   year: string;
   summary: string;
+  /**
+   * Cover image used on cards and as the main project photo.
+   */
   image: number | Media;
+  /**
+   * Extra photos shown on the project detail page.
+   */
+  gallery?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * YouTube videos for this project. Paste a normal YouTube link.
+   */
+  videos?:
+    | {
+        /**
+         * YouTube watch, share, shorts, or embed URL (e.g. https://www.youtube.com/watch?v=…).
+         */
+        url: string;
+        /**
+         * Optional label shown above the video.
+         */
+        title?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * Lower numbers appear first.
    */
@@ -425,6 +454,20 @@ export interface ProjectsSelect<T extends boolean = true> {
   year?: T;
   summary?: T;
   image?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        id?: T;
+      };
+  videos?:
+    | T
+    | {
+        url?: T;
+        title?: T;
+        id?: T;
+      };
   order?: T;
   updatedAt?: T;
   createdAt?: T;
