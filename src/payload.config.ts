@@ -9,6 +9,7 @@ import { Media } from "./collections/Media";
 import { Projects } from "./collections/Projects";
 import { Team } from "./collections/Team";
 import { Users } from "./collections/Users";
+import { migrations } from "./migrations";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -33,8 +34,9 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || "file:./data/madlas.db",
     },
-    // Single-node SQLite: keep schema in sync on boot (dev push is off in production).
-    push: true,
+    // Dev: auto-push. Prod: apply committed migrations on boot.
+    push: process.env.NODE_ENV !== "production",
+    prodMigrations: migrations,
   }),
   sharp,
 });
