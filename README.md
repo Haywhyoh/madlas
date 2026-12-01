@@ -9,7 +9,8 @@ Tailwind CSS v4, styled in a **gold / black / white** industrial theme.
 - **Next.js 16** (App Router, React 19, Turbopack)
 - **TypeScript**
 - **Tailwind CSS v4**
-- Fully static-friendly rendering (SSG for blog posts, static pages elsewhere)
+- **Payload CMS 3** (SQLite) for Team & Projects content
+- Fully static-friendly rendering for non-CMS pages; Team/Projects load from Payload
 
 ## SEO Features
 
@@ -39,12 +40,37 @@ Tailwind CSS v4, styled in a **gold / black / white** industrial theme.
 
 ## Getting Started
 
+Requires **Node.js 22.23.5+** (Payload’s supported range).
+
 ```bash
-npm install
+npm install --legacy-peer-deps
+cp .env.example .env   # then set PAYLOAD_SECRET
+npm run seed           # optional: import existing team + projects
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+- Site: [http://localhost:3000](http://localhost:3000)
+- Admin: [http://localhost:3000/admin](http://localhost:3000/admin) — create the first user on first visit
+
+## CMS
+
+Editable in Payload admin:
+
+| Collection | Used on |
+| --- | --- |
+| **Team** | `/team`, homepage & about leadership strip |
+| **Projects** | `/projects`, homepage & services showcase |
+| **Media** | Photos for team members and projects |
+
+Other content (services, blog, FAQs, etc.) still lives in `src/lib/data.ts`.
+
+```bash
+npm run generate:types      # refresh src/payload-types.ts after schema changes
+npm run generate:importmap  # refresh admin import map after admin component changes
+npm run seed                # idempotent seed of team + projects from static data
+```
+
+SQLite DB file: `data/madlas.db` (gitignored). Uploads: `public/media/`.
 
 ## Build
 
@@ -55,10 +81,7 @@ npm run start
 
 ## Notes
 
-- Content in `src/lib/data.ts` (services, products, projects, blog posts,
-  team, testimonials, FAQs) is placeholder/dummy data — swap in real content,
-  imagery, and copy before launch.
 - Update `src/lib/site-config.ts` with real contact details, social links,
   and domain before deploying.
-- Replace the SVG-based visuals with real photography (`next/image`) for
-  production.
+- Production Docker needs `PAYLOAD_SECRET` and volumes for `/app/data` and
+  `/app/public/media` (see `docker-compose.yml`).
