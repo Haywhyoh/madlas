@@ -33,6 +33,8 @@ export default buildConfig({
     client: {
       url: process.env.DATABASE_URL || "file:./data/madlas.db",
     },
+    // Single-node SQLite: keep schema in sync on boot (dev push is off in production).
+    push: true,
   }),
   sharp,
 });
