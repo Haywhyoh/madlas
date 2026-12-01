@@ -1,0 +1,113 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import { getPayload } from "payload";
+import config from "@payload-config";
+import { projects as staticProjects, team as staticTeam } from "./lib/data";
+
+const filename = fileURLToPath(import.meta.url);
+const dirname = path.dirname(filename);
+const publicDir = path.resolve(dirname, "../public");
+
+async function createMediaFromPublic(
+  payload: Awaited<ReturnType<typeof getPayload>>,
+  relativePath: string,
+  alt: string,
+) {
+  const filePath = path.join(publicDir, relativePath.replace(/^\//, ""));
+
+  return payload.create({
+    collection: "media",
+    data: { alt },
+    filePath,
+    overrideAccess: true,
+  });
+}
+
+async function seed() {
+  const payload = await getPayload({ config });
+
+  const existingTeam = await payload.find({
+    collection: "team",
+    limit: 1,
+    overrideAccess: true,
+  });
+  const existingProjects = await payload.find({
+    collection: "projects",
+    limit: 1,
+    overrideAccess: true,
+  });
+
+  if (existingTeam.totalDocs === 0) {
+    console.log("Seeding team members...");
+    for (const [index, member] of staticTeam.entries()) {
+      let photoId: number | string | undefined;
+
+      if (member.image) {
+        try {
+          const media = await createMediaFromPublic(
+            payload,
+            member.image,
+            member.name,
+          );
+          photoId = media.id;
+        } catch (error) {
+          console.warn(`Could not upload photo for ${member.name}:`, error);
+        }
+      }
+
+      await payload.create({
+        collection: "team",
+        data: {
+          name: member.name,
+          role: member.role,
+          initials: member.initials,
+          photo: photoId,
+          imagePosition: member.imagePosition,
+          featured: Boolean(member.featured),
+          order: index + 1,
+        },
+        overrideAccess: true,
+      });
+    }
+    console.log(`Seeded ${staticTeam.length} team members.`);
+  } else {
+    console.log("Team collection already has data — skipping.");
+  }
+
+  if (existingProjects.totalDocs === 0) {
+    console.log("Seeding projects...");
+    for (const [index, project] of staticProjects.entries()) {
+      const media = await createMediaFromPublic(
+        payload,
+        project.image,
+        project.title,
+      );
+
+      await payload.create({
+        collection: "projects",
+        data: {
+          title: project.title,
+          slug: project.slug,
+          category: project.category,
+          location: project.location,
+          year: project.year,
+          summary: project.summary,
+          image: media.id,
+          order: index + 1,
+        },
+        overrideAccess: true,
+      });
+    }
+    console.log(`Seeded ${staticProjects.length} projects.`);
+  } else {
+    console.log("Projects collection already has data — skipping.");
+  }
+
+  console.log("Seed complete.");
+  process.exit(0);
+}
+
+seed().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

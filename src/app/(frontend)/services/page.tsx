@@ -10,9 +10,10 @@ import { Icon, type IconName } from "@/components/icons/icon";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { ProjectsShowcase } from "@/components/sections/projects-showcase";
-import { services, workshopMachines } from "@/lib/data";
+import { projects, services, workshopMachines } from "@/lib/data";
 import { WorkshopMachines } from "@/components/sections/workshop-machines";
 import { whatsappUrl } from "@/lib/site-config";
+import { getProjects } from "@/lib/cms/projects";
 
 export const metadata: Metadata = buildMetadata({
   title: "Steel Fabrication Services in Nigeria",
@@ -58,7 +59,9 @@ const rangeChecklist = [
   "Elevated steel towers with cage ladders",
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const projects = await getProjects();
+
   return (
     <>
       <script
@@ -307,7 +310,7 @@ export default function ServicesPage() {
 
       <CtaBanner />
 
-      <ProjectsShowcase />
+      <ProjectsShowcase projects={projects} />
     </>
   );
 }

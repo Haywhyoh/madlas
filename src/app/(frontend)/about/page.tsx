@@ -11,6 +11,7 @@ import { StatsBar } from "@/components/sections/stats-bar";
 import { Team } from "@/components/sections/team";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { siteConfig } from "@/lib/site-config";
+import { getFeaturedTeam } from "@/lib/cms/team";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Madlas Global Investment Company",
@@ -84,7 +85,9 @@ const gallery: { icon: IconName; title: string; caption: string }[] = [
   { icon: "building", title: "Site Erection", caption: "Canopies, frames, and towers erected for companies across Nigeria." },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const featuredTeam = await getFeaturedTeam();
+
   return (
     <>
       <script
@@ -293,7 +296,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <Team showViewAll />
+      <Team members={featuredTeam} showViewAll />
 
       <section className="bg-cream py-16">
         <Container className="rounded-2xl border border-gold/20 bg-ink p-10 text-center sm:p-14">

@@ -5,7 +5,7 @@ import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { CtaBanner } from "@/components/sections/cta-banner";
-import { projects } from "@/lib/data";
+import { getProjects } from "@/lib/cms/projects";
 
 export const metadata: Metadata = buildMetadata({
   title: "Steel Fabrication Projects in Nigeria",
@@ -15,7 +15,9 @@ export const metadata: Metadata = buildMetadata({
   keywords: ["steel fabrication projects", "filling station construction", "tanker trailer fabrication"],
 });
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjects();
+
   return (
     <>
       <script
