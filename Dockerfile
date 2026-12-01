@@ -1,32 +1,29 @@
 ARG NODE_VERSION=22-bookworm-slim
 
-FROM node:${NODE_VERSION} AS dependencies
-
-WORKDIR /app
-
-COPY package.json package-lock.json ./
-
-RUN --mount=type=cache,target=/root/.npm \
-    npm install --no-audit --no-fund --legacy-peer-deps
-
+# ── Build ────────────────────────────────────────────────────────────
 FROM node:${NODE_VERSION} AS builder
 
 WORKDIR /app
 
-COPY --from=dependencies /app/node_modules ./node_modules
+COPY package.json package-lock.json .npmrc ./
+
+# Cache npm downloads across CI runs; keep install in this stage
+# (avoids a separate 200MB+ COPY of node_modules between stages).
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --no-audit --no-fund
+
 COPY . .
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-# Dummy values for `next build` only — never put real secrets here.
-# Runtime secrets are injected by docker-compose / the host.
+# Dummy values for `next build` only — runtime secrets come from compose.
 ENV PAYLOAD_SECRET=build-only-not-used-at-runtime
 ENV DATABASE_URL=file:./data/madlas.db
 
-RUN mkdir -p data public/media \
-  && npx payload generate:types \
-  && npm run build
+# payload-types.ts is committed — do not run generate:types in CI (it is slow/hangy).
+RUN mkdir -p data public/media && npm run build
 
+# ── Runtime ──────────────────────────────────────────────────────────
 FROM node:${NODE_VERSION} AS runner
 
 WORKDIR /app
@@ -35,7 +32,6 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
-# Default SQLite path inside the container (override via compose if needed)
 ENV DATABASE_URL=file:/app/data/madlas.db
 
 COPY --from=builder --chown=node:node /app/public ./public

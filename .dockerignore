@@ -6,3 +6,12 @@ node_modules
 .env*
 npm-debug.log*
 .DS_Store
+*.tsbuildinfo
+data/*.db
+data/*.db-*
+data/*.db-shm
+data/*.db-wal
+public/media/*
+!public/media/.gitkeep
+agent-transcripts
+.cursor
