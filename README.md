@@ -9,8 +9,8 @@ Tailwind CSS v4, styled in a **gold / black / white** industrial theme.
 - **Next.js 16** (App Router, React 19, Turbopack)
 - **TypeScript**
 - **Tailwind CSS v4**
-- **Payload CMS 3** (SQLite) for Team & Projects content
-- Fully static-friendly rendering for non-CMS pages; Team/Projects load from Payload
+- **Payload CMS 3** (SQLite) for Team, Projects & Machines content
+- Fully static-friendly rendering for non-CMS pages; Team/Projects/Machines load from Payload
 
 ## SEO Features
 
@@ -45,7 +45,7 @@ Requires **Node.js 22.23.5+** (Payload’s supported range).
 ```bash
 npm install --legacy-peer-deps
 cp .env.example .env   # then set PAYLOAD_SECRET
-npm run seed           # optional: import existing team + projects
+npm run seed           # optional: import existing team + projects + machines
 npm run dev
 ```
 
@@ -60,14 +60,15 @@ Editable in Payload admin:
 | --- | --- |
 | **Team** | `/team`, homepage & about leadership strip |
 | **Projects** | `/projects`, homepage & services showcase |
-| **Media** | Photos for team members and projects |
+| **Machines** | Homepage workshop hire section |
+| **Media** | Photos for team, projects, and machines |
 
 Other content (services, blog, FAQs, etc.) still lives in `src/lib/data.ts`.
 
 ```bash
 npm run generate:types      # refresh src/payload-types.ts after schema changes
 npm run generate:importmap  # refresh admin import map after admin component changes
-npm run seed                # idempotent seed of team + projects from static data
+npm run seed                # idempotent seed of team + projects + machines from static data
 ```
 
 SQLite DB file: `data/madlas.db` (gitignored). Uploads: `public/media/`.

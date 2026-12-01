@@ -3,7 +3,7 @@ import { Logo } from "@/components/logo";
 import { Icon, type IconName } from "@/components/icons/icon";
 import { Container } from "@/components/ui/container";
 import { mapsSearchUrl, navLinks, placeQuery, siteConfig, whatsappUrl } from "@/lib/site-config";
-import { services, workshopMachines } from "@/lib/data";
+import { services, type WorkshopMachine } from "@/lib/data";
 import { serviceAreas } from "@/lib/service-areas";
 
 const socialLinks: { name: string; href: string; icon: IconName }[] = [
@@ -12,7 +12,11 @@ const socialLinks: { name: string; href: string; icon: IconName }[] = [
   { name: "TikTok", href: siteConfig.social.tiktok, icon: "tiktok" },
 ];
 
-export function Footer() {
+type FooterProps = {
+  machines: WorkshopMachine[];
+};
+
+export function Footer({ machines }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
@@ -114,7 +118,7 @@ export function Footer() {
                 </Link>
               </li>
             ))}
-            {workshopMachines.map((machine) => (
+            {machines.map((machine) => (
               <li key={machine.slug}>
                 <Link
                   href={`/services#${machine.slug}`}

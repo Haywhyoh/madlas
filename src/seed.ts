@@ -2,7 +2,11 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { projects as staticProjects, team as staticTeam } from "./lib/data";
+import {
+  projects as staticProjects,
+  team as staticTeam,
+  workshopMachines as staticMachines,
+} from "./lib/data";
 import type { Project as PayloadProject } from "./payload-types";
 
 type ServiceSlug = PayloadProject["service"];
@@ -36,6 +40,11 @@ async function seed() {
   });
   const existingProjects = await payload.find({
     collection: "projects",
+    limit: 1,
+    overrideAccess: true,
+  });
+  const existingMachines = await payload.find({
+    collection: "machines",
     limit: 1,
     overrideAccess: true,
   });
@@ -126,6 +135,42 @@ async function seed() {
         console.log(`Linked ${project.slug} → ${service}`);
       }
     }
+  }
+
+  if (existingMachines.totalDocs === 0) {
+    console.log("Seeding workshop machines...");
+    for (const [index, machine] of staticMachines.entries()) {
+      const imageRows: { image: number }[] = [];
+
+      for (const image of machine.images) {
+        try {
+          const media = await createMediaFromPublic(
+            payload,
+            image.src,
+            image.alt,
+          );
+          imageRows.push({ image: media.id });
+        } catch (error) {
+          console.warn(`Could not upload image for ${machine.name}:`, error);
+        }
+      }
+
+      await payload.create({
+        collection: "machines",
+        data: {
+          name: machine.name,
+          slug: machine.slug,
+          capacity: machine.capacity,
+          description: machine.description,
+          images: imageRows,
+          order: index + 1,
+        },
+        overrideAccess: true,
+      });
+    }
+    console.log(`Seeded ${staticMachines.length} workshop machines.`);
+  } else {
+    console.log("Machines collection already has data — skipping.");
   }
 
   console.log("Seed complete.");

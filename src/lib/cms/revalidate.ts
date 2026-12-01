@@ -3,6 +3,7 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "paylo
 
 const teamPaths = ["/", "/team", "/about"];
 const projectPaths = ["/", "/projects"];
+const machinePaths = ["/", "/services", "/contact"];
 
 function revalidate(paths: string[]) {
   for (const path of paths) {
@@ -37,5 +38,19 @@ export const revalidateProjectsAfterDelete: CollectionAfterDeleteHook = ({
   if (doc?.slug) {
     revalidatePath(`/projects/${doc.slug}`);
   }
+  return doc;
+};
+
+export const revalidateMachinesAfterChange: CollectionAfterChangeHook = ({
+  doc,
+}) => {
+  revalidate(machinePaths);
+  return doc;
+};
+
+export const revalidateMachinesAfterDelete: CollectionAfterDeleteHook = ({
+  doc,
+}) => {
+  revalidate(machinePaths);
   return doc;
 };

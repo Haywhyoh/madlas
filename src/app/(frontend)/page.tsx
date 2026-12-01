@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, jsonLdScriptProps, webPageJsonLd } from "@/lib/json-ld";
 import { faqs } from "@/lib/data";
+import { getWorkshopMachines } from "@/lib/cms/machines";
 import { getFeaturedTeam } from "@/lib/cms/team";
 import { getProjects } from "@/lib/cms/projects";
 import { fabricationArticle, FabricationGuide } from "@/components/sections/fabrication-guide";
@@ -41,9 +42,10 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default async function HomePage() {
-  const [featuredTeam, projects] = await Promise.all([
+  const [featuredTeam, projects, machines] = await Promise.all([
     getFeaturedTeam(),
     getProjects(),
+    getWorkshopMachines(),
   ]);
 
   return (
@@ -83,7 +85,7 @@ export default async function HomePage() {
       <IntroAbout />
       <StatsBar />
       <ServicesGrid />
-      <WorkshopMachines />
+      <WorkshopMachines machines={machines} />
       <WhyChooseUs />
       <Industries />
       <Process />

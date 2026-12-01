@@ -3,6 +3,7 @@ import { Oswald, Inter } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { getWorkshopMachines } from "@/lib/cms/machines";
 import { siteConfig } from "@/lib/site-config";
 import { organizationJsonLd, localBusinessJsonLd, websiteJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 
@@ -92,9 +93,11 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const machines = await getWorkshopMachines();
+
   return (
     <html
       lang="en"
@@ -114,7 +117,7 @@ export default function RootLayout({
         <main id="main-content" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer machines={machines} />
       </body>
     </html>
   );

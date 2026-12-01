@@ -71,6 +71,7 @@ export interface Config {
     media: Media;
     team: Team;
     projects: Project;
+    machines: Machine;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +83,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     team: TeamSelect<false> | TeamSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    machines: MachinesSelect<false> | MachinesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -235,6 +237,40 @@ export interface Project {
   createdAt: string;
 }
 /**
+ * Workshop hire machines shown on the homepage rentals section.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "machines".
+ */
+export interface Machine {
+  id: number;
+  name: string;
+  /**
+   * Anchor id on the homepage, e.g. rolling-machine.
+   */
+  slug: string;
+  /**
+   * Shown as capacity on the card (e.g. "1–6 mm").
+   */
+  capacity: string;
+  description: string;
+  /**
+   * Optional. Leave empty to show the placeholder card.
+   */
+  images?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -273,6 +309,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'machines';
+        value: number | Machine;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -385,6 +425,25 @@ export interface ProjectsSelect<T extends boolean = true> {
   year?: T;
   summary?: T;
   image?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "machines_select".
+ */
+export interface MachinesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  capacity?: T;
+  description?: T;
+  images?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
   order?: T;
   updatedAt?: T;
   createdAt?: T;

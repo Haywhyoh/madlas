@@ -10,10 +10,13 @@ import { Icon, type IconName } from "@/components/icons/icon";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { ProjectsShowcase } from "@/components/sections/projects-showcase";
-import { services, workshopMachines } from "@/lib/data";
+import { services, workshopMachines as staticMachines } from "@/lib/data";
 import { WorkshopMachines } from "@/components/sections/workshop-machines";
 import { whatsappUrl } from "@/lib/site-config";
+import { getWorkshopMachines } from "@/lib/cms/machines";
 import { getProjects } from "@/lib/cms/projects";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Steel Fabrication Services in Nigeria",
@@ -25,7 +28,7 @@ export const metadata: Metadata = buildMetadata({
       service.primaryKeyword,
       ...service.secondaryKeywords,
     ]),
-    ...workshopMachines.map((machine) => `${machine.name} hire Nigeria`),
+    ...staticMachines.map((machine) => `${machine.name} hire Nigeria`),
     "rent plate rolling machine",
     "workshop machine hire Ogun State",
   ],
@@ -60,7 +63,10 @@ const rangeChecklist = [
 ];
 
 export default async function ServicesPage() {
-  const projects = await getProjects();
+  const [projects, machines] = await Promise.all([
+    getProjects(),
+    getWorkshopMachines(),
+  ]);
 
   return (
     <>
@@ -170,7 +176,7 @@ export default async function ServicesPage() {
         </Container>
       </section>
 
-      <WorkshopMachines />
+      <WorkshopMachines machines={machines} />
 
       {/* Capabilities: pinnacle highlight + product range */}
       <section className="relative overflow-hidden bg-ink py-20 sm:py-28">

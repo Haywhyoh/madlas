@@ -3,17 +3,21 @@ import { Drill, type LucideIcon } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
-import { workshopMachines, type WorkshopMachine } from "@/lib/data";
+import type { WorkshopMachine } from "@/lib/data";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
-const placeholderIcons: Partial<Record<WorkshopMachine["slug"], LucideIcon>> = {
+const placeholderIcons: Partial<Record<string, LucideIcon>> = {
   "drilling-machine": Drill,
 };
 
 const hireMessage =
   "Hello Madlas Global, I would like to rent a workshop machine for my project.";
 
-export function WorkshopMachines() {
+type WorkshopMachinesProps = {
+  machines: WorkshopMachine[];
+};
+
+export function WorkshopMachines({ machines }: WorkshopMachinesProps) {
   return (
     <section id="workshop-machines" className="scroll-mt-24 bg-white py-20 sm:py-28">
       <Container>
@@ -29,7 +33,7 @@ export function WorkshopMachines() {
         </div>
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {workshopMachines.map((machine) => {
+          {machines.map((machine) => {
             const PlaceholderIcon = placeholderIcons[machine.slug] ?? Drill;
             return (
               <li
