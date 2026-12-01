@@ -209,6 +209,38 @@ export default async function ServiceDetailPage({
         </Container>
       </section>
 
+      {/* Gallery */}
+      {galleryImages.length > 0 && (
+        <section className="bg-cream py-20 sm:py-28">
+          <Container>
+            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-dark">
+              <span className="h-px w-8 bg-gold-dark" />
+              From the Workshop & Site
+            </div>
+            <h2 className="max-w-xl text-3xl font-bold leading-tight text-ink sm:text-4xl">
+              {service.title} in Progress
+            </h2>
+
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {galleryImages.map((image) => (
+                <div
+                  key={image.src}
+                  className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink/10 bg-ink"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    className="object-cover transition duration-500 hover:scale-105"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                </div>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
       {/* Features */}
       <section className="relative overflow-hidden bg-ink py-20 sm:py-28">
         <div className="absolute inset-0 bg-diagonal opacity-30" aria-hidden="true" />
@@ -330,38 +362,6 @@ export default async function ServiceDetailPage({
           </div>
         </Container>
       </section>
-
-      {/* Gallery */}
-      {galleryImages.length > 0 && (
-        <section className="bg-cream py-20 sm:py-28">
-          <Container>
-            <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold-dark">
-              <span className="h-px w-8 bg-gold-dark" />
-              From the Workshop & Site
-            </div>
-            <h2 className="max-w-xl text-3xl font-bold leading-tight text-ink sm:text-4xl">
-              {service.title} in Progress
-            </h2>
-
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {galleryImages.map((image) => (
-                <div
-                  key={image.src}
-                  className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-ink/10 bg-ink"
-                >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    className="object-cover transition duration-500 hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                </div>
-              ))}
-            </div>
-          </Container>
-        </section>
-      )}
 
       {/* FAQs */}
       <section className="bg-cream py-20 sm:py-28">
