@@ -10,7 +10,7 @@ import { Icon, type IconName } from "@/components/icons/icon";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { ProjectsShowcase } from "@/components/sections/projects-showcase";
-import { projects, services, workshopMachines } from "@/lib/data";
+import { services, workshopMachines } from "@/lib/data";
 import { WorkshopMachines } from "@/components/sections/workshop-machines";
 import { whatsappUrl } from "@/lib/site-config";
 import { getProjects } from "@/lib/cms/projects";
