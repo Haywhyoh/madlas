@@ -26,7 +26,7 @@ export function ProjectsShowcase({ projects }: { projects: Project[] }) {
           {featured.map((project) => (
             <Link
               key={project.slug}
-              href={`/projects#${project.slug}`}
+              href={`/projects/${project.slug}`}
               className="group relative overflow-hidden rounded-2xl border border-ink/10 bg-ink"
             >
               <div className="relative aspect-[16/10]">

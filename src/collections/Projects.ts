@@ -23,7 +23,7 @@ export const Projects: CollectionConfig = {
       unique: true,
       index: true,
       admin: {
-        description: "URL anchor, e.g. northwest-filling-station",
+        description: "URL slug, e.g. northwest-filling-station → /projects/northwest-filling-station",
       },
     },
     {

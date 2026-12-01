@@ -48,3 +48,28 @@ export async function getProjects(): Promise<Project[]> {
     return staticProjects;
   }
 }
+
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  try {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: "projects",
+      depth: 1,
+      limit: 1,
+      where: {
+        slug: {
+          equals: slug,
+        },
+      },
+      overrideAccess: true,
+    });
+
+    if (result.docs[0]) {
+      return mapProject(result.docs[0]);
+    }
+  } catch (error) {
+    console.error("[cms] Failed to load project by slug, using static data:", error);
+  }
+
+  return staticProjects.find((project) => project.slug === slug) ?? null;
+}
