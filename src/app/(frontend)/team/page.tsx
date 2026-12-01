@@ -6,6 +6,9 @@ import { Team } from "@/components/sections/team";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { getTeamMembers } from "@/lib/cms/team";
 
+// CMS-backed — always read live Payload data (do not bake static fallbacks at build).
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMetadata({
   title: "Our Team | Madlas Global Leadership & Operations",
   description:

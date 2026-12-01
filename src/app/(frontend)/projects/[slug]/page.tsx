@@ -14,6 +14,8 @@ import { whatsappUrl } from "@/lib/site-config";
 
 type Params = { slug: string };
 
+export const dynamic = "force-dynamic";
+
 export async function generateStaticParams(): Promise<Params[]> {
   const projects = await getProjects();
   return projects.map((project) => ({ slug: project.slug }));

@@ -13,6 +13,8 @@ import { CtaBanner } from "@/components/sections/cta-banner";
 import { siteConfig } from "@/lib/site-config";
 import { getFeaturedTeam } from "@/lib/cms/team";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMetadata({
   title: "About Madlas Global Investment Company",
   description:

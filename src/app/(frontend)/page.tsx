@@ -23,6 +23,8 @@ import { BlogPreview } from "@/components/sections/blog-preview";
 import { FaqSection } from "@/components/sections/faq-section";
 import { CtaBanner } from "@/components/sections/cta-banner";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMetadata({
   title: siteConfig.title,
   description: siteConfig.description,

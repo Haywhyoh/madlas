@@ -9,6 +9,8 @@ import { CtaBanner } from "@/components/sections/cta-banner";
 import { getProjects } from "@/lib/cms/projects";
 import { getServiceBySlug } from "@/lib/service-options";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = buildMetadata({
   title: "Steel Fabrication Projects in Nigeria",
   description:

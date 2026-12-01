@@ -1,5 +1,9 @@
 import type { CollectionConfig } from "payload";
 import { serviceOptions } from "../lib/service-options";
+import {
+  revalidateProjectsAfterChange,
+  revalidateProjectsAfterDelete,
+} from "@/lib/cms/revalidate";
 
 export const Projects: CollectionConfig = {
   slug: "projects",
@@ -10,6 +14,10 @@ export const Projects: CollectionConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [revalidateProjectsAfterChange],
+    afterDelete: [revalidateProjectsAfterDelete],
   },
   fields: [
     {

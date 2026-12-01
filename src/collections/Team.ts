@@ -1,4 +1,8 @@
 import type { CollectionConfig } from "payload";
+import {
+  revalidateTeamAfterChange,
+  revalidateTeamAfterDelete,
+} from "@/lib/cms/revalidate";
 
 export const Team: CollectionConfig = {
   slug: "team",
@@ -9,6 +13,10 @@ export const Team: CollectionConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [revalidateTeamAfterChange],
+    afterDelete: [revalidateTeamAfterDelete],
   },
   fields: [
     {
