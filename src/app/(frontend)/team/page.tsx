@@ -4,7 +4,7 @@ import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Team } from "@/components/sections/team";
 import { CtaBanner } from "@/components/sections/cta-banner";
-import { team } from "@/lib/data";
+import { getTeamMembers } from "@/lib/cms/team";
 
 export const metadata: Metadata = buildMetadata({
   title: "Our Team | Madlas Global Leadership & Operations",
@@ -14,7 +14,9 @@ export const metadata: Metadata = buildMetadata({
   keywords: ["Madlas Global team", "steel fabrication leadership", "workshop managers Nigeria"],
 });
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const team = await getTeamMembers();
+
   return (
     <>
       <script

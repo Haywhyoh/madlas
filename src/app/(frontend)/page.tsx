@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/seo";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, jsonLdScriptProps, webPageJsonLd } from "@/lib/json-ld";
 import { faqs } from "@/lib/data";
+import { getFeaturedTeam } from "@/lib/cms/team";
+import { getProjects } from "@/lib/cms/projects";
 import { fabricationArticle, FabricationGuide } from "@/components/sections/fabrication-guide";
 import { Hero } from "@/components/sections/hero";
 import { siteConfig } from "@/lib/site-config";
@@ -36,7 +38,12 @@ export const metadata: Metadata = buildMetadata({
   ],
 });
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [featuredTeam, projects] = await Promise.all([
+    getFeaturedTeam(),
+    getProjects(),
+  ]);
+
   return (
     <>
       <script {...jsonLdScriptProps(faqJsonLd(faqs))} />
@@ -78,9 +85,9 @@ export default function HomePage() {
       <WhyChooseUs />
       <Industries />
       <Process />
-      <Team showViewAll />
+      <Team members={featuredTeam} showViewAll />
       <Testimonials />
-      <ProjectsShowcase />
+      <ProjectsShowcase projects={projects} />
       <LocationsStrip />
       <BlogPreview />
       <FaqSection />
