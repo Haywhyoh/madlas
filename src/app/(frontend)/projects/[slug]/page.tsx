@@ -8,7 +8,8 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/icons/icon";
 import { Button } from "@/components/ui/button";
 import { CtaBanner } from "@/components/sections/cta-banner";
-import { getProjectBySlug, getProjects } from "@/lib/cms/projects";
+import { getProjectBySlug, getProjects, getProjectsByService } from "@/lib/cms/projects";
+import { getServiceBySlug, getServiceLabel } from "@/lib/service-options";
 import { whatsappUrl } from "@/lib/site-config";
 
 type Params = { slug: string };
@@ -45,8 +46,20 @@ export default async function ProjectDetailPage({
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
-  const projects = await getProjects();
-  const related = projects.filter((item) => item.slug !== project.slug).slice(0, 3);
+  const service = getServiceBySlug(project.serviceSlug);
+  const serviceLabel = getServiceLabel(project.serviceSlug);
+
+  const sameServiceProjects = project.serviceSlug
+    ? await getProjectsByService(project.serviceSlug)
+    : [];
+  const relatedFromService = sameServiceProjects
+    .filter((item) => item.slug !== project.slug)
+    .slice(0, 3);
+  const allProjects = relatedFromService.length > 0 ? [] : await getProjects();
+  const related =
+    relatedFromService.length > 0
+      ? relatedFromService
+      : allProjects.filter((item) => item.slug !== project.slug).slice(0, 3);
 
   return (
     <>
@@ -131,6 +144,19 @@ export default async function ProjectDetailPage({
                 Project Details
               </h3>
               <dl className="mt-5 space-y-4 text-sm">
+                {service && (
+                  <div>
+                    <dt className="text-ink/45">Service</dt>
+                    <dd className="mt-1 font-medium text-ink">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="text-gold-dark hover:underline"
+                      >
+                        {serviceLabel}
+                      </Link>
+                    </dd>
+                  </div>
+                )}
                 <div>
                   <dt className="text-ink/45">Category</dt>
                   <dd className="mt-1 font-medium text-ink">{project.category}</dd>

@@ -88,6 +88,7 @@ async function seed() {
         data: {
           title: project.title,
           slug: project.slug,
+          service: project.serviceSlug,
           category: project.category,
           location: project.location,
           year: project.year,
@@ -100,7 +101,27 @@ async function seed() {
     }
     console.log(`Seeded ${staticProjects.length} projects.`);
   } else {
-    console.log("Projects collection already has data — skipping.");
+    console.log("Projects already exist — syncing service links...");
+    for (const project of staticProjects) {
+      const existing = await payload.find({
+        collection: "projects",
+        limit: 1,
+        where: { slug: { equals: project.slug } },
+        overrideAccess: true,
+      });
+      const doc = existing.docs[0];
+      if (!doc) continue;
+
+      if (doc.service !== project.serviceSlug) {
+        await payload.update({
+          collection: "projects",
+          id: doc.id,
+          data: { service: project.serviceSlug },
+          overrideAccess: true,
+        });
+        console.log(`Linked ${project.slug} → ${project.serviceSlug}`);
+      }
+    }
   }
 
   console.log("Seed complete.");

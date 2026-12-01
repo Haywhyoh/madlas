@@ -7,6 +7,7 @@ import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { getProjects } from "@/lib/cms/projects";
+import { getServiceBySlug } from "@/lib/service-options";
 
 export const metadata: Metadata = buildMetadata({
   title: "Steel Fabrication Projects in Nigeria",
@@ -67,6 +68,11 @@ export default async function ProjectsPage() {
                     <p className="mt-1 text-xs uppercase tracking-wide text-gold/70">
                       {project.location} · {project.year}
                     </p>
+                    {getServiceBySlug(project.serviceSlug) && (
+                      <p className="mt-2 text-xs text-cream/45">
+                        Service: {getServiceBySlug(project.serviceSlug)?.title}
+                      </p>
+                    )}
                     <p className="mt-3 text-sm leading-relaxed text-cream/60">
                       {project.summary}
                     </p>

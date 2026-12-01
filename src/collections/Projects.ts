@@ -1,10 +1,11 @@
 import type { CollectionConfig } from "payload";
+import { serviceOptions } from "../lib/service-options";
 
 export const Projects: CollectionConfig = {
   slug: "projects",
   admin: {
     useAsTitle: "title",
-    defaultColumns: ["title", "category", "year", "updatedAt"],
+    defaultColumns: ["title", "service", "category", "year", "updatedAt"],
     description: "Portfolio jobs shown on Projects and the homepage showcase.",
   },
   access: {
@@ -23,13 +24,26 @@ export const Projects: CollectionConfig = {
       unique: true,
       index: true,
       admin: {
-        description: "URL slug, e.g. northwest-filling-station → /projects/northwest-filling-station",
+        description:
+          "URL slug, e.g. northwest-filling-station → /projects/northwest-filling-station",
+      },
+    },
+    {
+      name: "service",
+      type: "select",
+      required: true,
+      options: serviceOptions,
+      admin: {
+        description: "Which service this project belongs to.",
       },
     },
     {
       name: "category",
       type: "text",
       required: true,
+      admin: {
+        description: "Short label shown on cards (e.g. Filling Station).",
+      },
     },
     {
       name: "location",

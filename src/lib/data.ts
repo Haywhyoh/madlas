@@ -1097,6 +1097,8 @@ export const testimonials: Testimonial[] = [
 export type Project = {
   slug: string;
   title: string;
+  /** Matching `Service.slug` — links this project to a service page. */
+  serviceSlug: string;
   category: string;
   location: string;
   year: string;
@@ -1108,6 +1110,7 @@ export const projects: Project[] = [
   {
     slug: "fuel-tanker-trailers",
     title: "Fuel Tanker Trailers",
+    serviceSlug: "fuel-tanker-fabrication",
     category: "Tanker Fabrication",
     location: "Workshop, Ogun State",
     year: "2026",
@@ -1118,6 +1121,7 @@ export const projects: Project[] = [
   {
     slug: "northwest-filling-station",
     title: "Northwest Filling Station",
+    serviceSlug: "filling-station-construction",
     category: "Filling Station",
     location: "Nigeria",
     year: "2026",
@@ -1128,6 +1132,7 @@ export const projects: Project[] = [
   {
     slug: "warehouse-portal-frames",
     title: "Warehouse Portal Frames",
+    serviceSlug: "steel-structures-and-roof-trusses",
     category: "Steel Structures",
     location: "Nigeria",
     year: "2026",
@@ -1138,6 +1143,7 @@ export const projects: Project[] = [
   {
     slug: "two-storey-roof-trusses",
     title: "Two-Storey Roof Trusses",
+    serviceSlug: "steel-structures-and-roof-trusses",
     category: "Steel Structures",
     location: "Nigeria",
     year: "2026",
@@ -1148,6 +1154,7 @@ export const projects: Project[] = [
   {
     slug: "steel-storage-tanks",
     title: "Steel Storage Tanks",
+    serviceSlug: "storage-tank-fabrication",
     category: "Storage Tanks",
     location: "Workshop, Ogun State",
     year: "2026",
@@ -1158,6 +1165,7 @@ export const projects: Project[] = [
   {
     slug: "box-van-bodies",
     title: "Box Van Bodies",
+    serviceSlug: "truck-body-building",
     category: "Truck Body",
     location: "Workshop, Ogun State",
     year: "2026",
@@ -1168,6 +1176,7 @@ export const projects: Project[] = [
   {
     slug: "elevated-tower-platforms",
     title: "Elevated Tower Platforms",
+    serviceSlug: "elevated-water-tank-towers",
     category: "Water Tower",
     location: "Nigeria",
     year: "2026",

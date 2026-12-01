@@ -14,7 +14,9 @@ import { Icon, type IconName } from "@/components/icons/icon";
 import { Button } from "@/components/ui/button";
 import { Accordion } from "@/components/ui/accordion";
 import { CtaBanner } from "@/components/sections/cta-banner";
+import { RelatedProjects } from "@/components/sections/related-projects";
 import { services } from "@/lib/data";
+import { getProjectsByService } from "@/lib/cms/projects";
 import { whatsappUrl } from "@/lib/site-config";
 
 type Params = { slug: string };
@@ -66,6 +68,7 @@ export default async function ServiceDetailPage({
   const service = getService(slug);
   if (!service) notFound();
 
+  const relatedProjects = await getProjectsByService(service.slug);
   const related = services.filter((s) => s.slug !== service.slug).slice(0, 3);
   const galleryImages = service.images.slice(1);
 
@@ -386,6 +389,11 @@ export default async function ServiceDetailPage({
           <Accordion items={service.faqs} />
         </Container>
       </section>
+
+      <RelatedProjects
+        projects={relatedProjects}
+        serviceTitle={service.title}
+      />
 
       {/* Related services */}
       <section className="border-t border-ink/10 bg-white py-20 sm:py-28">
