@@ -124,7 +124,7 @@ export default async function ServiceDetailPage({
 
           <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.28em] text-gold">
             <span className="h-px w-8 bg-gold" />
-            {service.primaryKeyword}
+            Our Services
           </div>
 
           <h1 className="max-w-3xl text-4xl font-bold leading-tight text-cream sm:text-5xl">
@@ -138,20 +138,8 @@ export default async function ServiceDetailPage({
           <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
             <Button href={whatsappUrl()}>Request a Quote</Button>
             <Button href="/services" variant="secondary">
-              View All Services
+              All Services
             </Button>
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-3">
-            {service.points.map((point) => (
-              <span
-                key={point}
-                className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-ink-soft/70 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-cream/80"
-              >
-                <Icon name="check" className="h-3.5 w-3.5 text-gold" strokeWidth={2.5} />
-                {point}
-              </span>
-            ))}
           </div>
         </Container>
       </section>
@@ -165,7 +153,7 @@ export default async function ServiceDetailPage({
               Overview
             </div>
             <h2 className="max-w-xl text-3xl font-bold leading-tight text-ink sm:text-4xl">
-              {service.title}
+              What We Build
             </h2>
             {service.overview.map((paragraph) => (
               <p
@@ -175,6 +163,17 @@ export default async function ServiceDetailPage({
                 {paragraph}
               </p>
             ))}
+
+            <ul className="mt-8 space-y-3">
+              {service.points.map((point) => (
+                <li key={point} className="flex items-start gap-3 text-sm text-ink/75">
+                  <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-gold/15 text-gold-dark">
+                    <Icon name="check" className="h-3 w-3" strokeWidth={2.5} />
+                  </span>
+                  {point}
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-9">
               <Button href={whatsappUrl()} variant="ghost">
@@ -218,7 +217,7 @@ export default async function ServiceDetailPage({
               From the Workshop & Site
             </div>
             <h2 className="max-w-xl text-3xl font-bold leading-tight text-ink sm:text-4xl">
-              {service.title} in Progress
+              Recent Work
             </h2>
 
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -375,8 +374,8 @@ export default async function ServiceDetailPage({
               Common Questions
             </h2>
             <p className="mt-4 max-w-sm text-base leading-relaxed text-ink/65">
-              Answers specific to our {service.title.toLowerCase()} work. Still
-              have a question? Get in touch.
+              Common questions about this line of work. Still unsure? Get in
+              touch.
             </p>
             <div className="mt-7">
               <Button href={whatsappUrl()} variant="ghost">

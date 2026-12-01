@@ -111,9 +111,10 @@ export default function ServicesPage() {
 
           <div className="mx-auto mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <div
+              <Link
                 key={service.slug}
                 id={service.slug}
+                href={`/services/${service.slug}`}
                 className="group relative flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-ink transition-all duration-300 hover:-translate-y-1.5 hover:border-gold/40 hover:shadow-2xl"
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-ink-soft">
@@ -124,9 +125,6 @@ export default function ServicesPage() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <span className="absolute left-4 top-4 rounded-full bg-gold px-3 py-1 text-[0.65rem] font-bold uppercase tracking-wide text-ink">
-                    {service.primaryKeyword}
-                  </span>
                   <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" aria-hidden="true" />
                 </div>
 
@@ -155,28 +153,15 @@ export default function ServicesPage() {
                       ))}
                     </div>
                   )}
-                  <div className="mt-5 flex items-center gap-5">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-gold"
-                    >
-                      View Details
-                      <Icon
-                        name="arrow-right"
-                        className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-                      />
-                    </Link>
-                    <a
-                      href={whatsappUrl()}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-semibold text-cream/60 hover:text-cream"
-                    >
-                      Request a Quote
-                    </a>
-                  </div>
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold">
+                    View Details
+                    <Icon
+                      name="arrow-right"
+                      className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </Container>

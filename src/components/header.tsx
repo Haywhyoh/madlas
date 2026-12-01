@@ -68,9 +68,8 @@ export function Header() {
                   onMouseEnter={openServicesMenu}
                   onMouseLeave={scheduleCloseServicesMenu}
                 >
-                  <button
-                    type="button"
-                    onClick={() => setServicesOpen((v) => !v)}
+                  <Link
+                    href="/services"
                     aria-haspopup="true"
                     aria-expanded={servicesOpen}
                     className={`relative flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide transition-colors ${
@@ -87,7 +86,7 @@ export function Header() {
                     {active && (
                       <span className="absolute -bottom-2 left-0 h-0.5 w-full bg-gold" />
                     )}
-                  </button>
+                  </Link>
 
                   <div
                     className={`absolute left-1/2 top-full z-50 w-[640px] max-w-[90vw] -translate-x-1/2 pt-4 transition-all duration-200 ${
@@ -98,26 +97,41 @@ export function Header() {
                   >
                     <div className="overflow-hidden rounded-2xl border border-gold/15 bg-ink shadow-2xl">
                       <div className="grid grid-cols-2 gap-1 p-4">
-                        {services.map((service) => (
-                          <Link
-                            key={service.slug}
-                            href={`/services/${service.slug}`}
-                            onClick={() => setServicesOpen(false)}
-                            className="group flex items-start gap-3 rounded-xl p-3 transition hover:bg-gold/10"
-                          >
-                            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-ink">
-                              <Icon name={iconMap[service.icon]} className="h-5 w-5" />
-                            </span>
-                            <span>
-                              <span className="block font-display text-sm font-bold text-cream group-hover:text-gold">
-                                {service.title}
+                        {services.map((service) => {
+                          const serviceActive = pathname === `/services/${service.slug}`;
+                          return (
+                            <Link
+                              key={service.slug}
+                              href={`/services/${service.slug}`}
+                              onClick={() => setServicesOpen(false)}
+                              className={`group flex items-start gap-3 rounded-xl p-3 transition hover:bg-gold/10 ${
+                                serviceActive ? "bg-gold/10" : ""
+                              }`}
+                            >
+                              <span
+                                className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg transition group-hover:bg-gold group-hover:text-ink ${
+                                  serviceActive
+                                    ? "bg-gold text-ink"
+                                    : "bg-gold/10 text-gold"
+                                }`}
+                              >
+                                <Icon name={iconMap[service.icon]} className="h-5 w-5" />
                               </span>
-                              <span className="mt-1 block text-xs leading-relaxed text-cream/50">
-                                {service.shortDescription}
+                              <span>
+                                <span
+                                  className={`block font-display text-sm font-bold group-hover:text-gold ${
+                                    serviceActive ? "text-gold" : "text-cream"
+                                  }`}
+                                >
+                                  {service.title}
+                                </span>
+                                <span className="mt-1 block text-xs leading-relaxed text-cream/50">
+                                  {service.points[0]}
+                                </span>
                               </span>
-                            </span>
-                          </Link>
-                        ))}
+                            </Link>
+                          );
+                        })}
                         <Link
                           href="/services#workshop-machines"
                           onClick={() => setServicesOpen(false)}
@@ -227,30 +241,37 @@ export function Header() {
                       }`}
                     >
                       <div className="flex flex-col gap-1 py-1 pl-3">
-                        {services.map((service) => (
-                          <Link
-                            key={service.slug}
-                            href={`/services/${service.slug}`}
-                            onClick={() => setOpen(false)}
-                            className="flex items-center gap-3 rounded-md px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-cream/70 hover:bg-gold/5 hover:text-gold"
-                          >
-                            <Icon name={iconMap[service.icon]} className="h-4 w-4 text-gold" />
-                            {service.title}
-                          </Link>
-                        ))}
+                        <Link
+                          href="/services"
+                          onClick={() => setOpen(false)}
+                          className="rounded-md px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-gold hover:bg-gold/5"
+                        >
+                          All Services
+                        </Link>
+                        {services.map((service) => {
+                          const serviceActive = pathname === `/services/${service.slug}`;
+                          return (
+                            <Link
+                              key={service.slug}
+                              href={`/services/${service.slug}`}
+                              onClick={() => setOpen(false)}
+                              className={`flex items-center gap-3 rounded-md px-3 py-2.5 text-xs font-semibold uppercase tracking-wide hover:bg-gold/5 hover:text-gold ${
+                                serviceActive
+                                  ? "bg-gold/10 text-gold"
+                                  : "text-cream/70"
+                              }`}
+                            >
+                              <Icon name={iconMap[service.icon]} className="h-4 w-4 text-gold" />
+                              {service.title}
+                            </Link>
+                          );
+                        })}
                         <Link
                           href="/services#workshop-machines"
                           onClick={() => setOpen(false)}
                           className="rounded-md px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-gold hover:bg-gold/5"
                         >
                           Rent a Workshop Machine →
-                        </Link>
-                        <Link
-                          href="/services"
-                          onClick={() => setOpen(false)}
-                          className="rounded-md px-3 py-2.5 text-xs font-bold uppercase tracking-wide text-gold hover:bg-gold/5"
-                        >
-                          View All Services →
                         </Link>
                       </div>
                     </div>
