@@ -18,11 +18,10 @@ COPY . .
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-# Build-time placeholders only (runtime values come from compose/env)
-ARG PAYLOAD_SECRET=build-time-placeholder-secret
-ARG DATABASE_URL=file:./data/madlas.db
-ENV PAYLOAD_SECRET=$PAYLOAD_SECRET
-ENV DATABASE_URL=$DATABASE_URL
+# Dummy values for `next build` only — never put real secrets here.
+# Runtime secrets are injected by docker-compose / the host.
+ENV PAYLOAD_SECRET=build-only-not-used-at-runtime
+ENV DATABASE_URL=file:./data/madlas.db
 
 RUN mkdir -p data public/media \
   && npx payload generate:types \
@@ -36,6 +35,7 @@ ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+# Default SQLite path inside the container (override via compose if needed)
 ENV DATABASE_URL=file:/app/data/madlas.db
 
 COPY --from=builder --chown=node:node /app/public ./public

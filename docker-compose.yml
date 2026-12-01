@@ -6,12 +6,16 @@ services:
     ports:
       - "127.0.0.1:3002:3000"
     pull_policy: missing
+    # Loads secrets from a local .env next to this file (not baked into the image)
+    env_file:
+      - .env
     environment:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: 0.0.0.0
       DATABASE_URL: file:/app/data/madlas.db
-      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+      # Override / require from .env — do not hardcode the real secret here
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:?Set PAYLOAD_SECRET in .env}
     volumes:
       - madlas_data:/app/data
       - madlas_media:/app/public/media

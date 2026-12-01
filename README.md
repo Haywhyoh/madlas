@@ -83,5 +83,18 @@ npm run start
 
 - Update `src/lib/site-config.ts` with real contact details, social links,
   and domain before deploying.
-- Production Docker needs `PAYLOAD_SECRET` and volumes for `/app/data` and
-  `/app/public/media` (see `docker-compose.yml`).
+### Docker env / secrets
+
+Real secrets are **runtime-only**. They are not baked into the image
+(`.dockerignore` excludes `.env*`).
+
+On the server:
+
+```bash
+cp .env.example .env
+openssl rand -hex 32   # paste into PAYLOAD_SECRET=
+docker compose up -d
+```
+
+`docker-compose.yml` reads `.env` via `env_file` and requires `PAYLOAD_SECRET`.
+SQLite + uploads persist in named volumes (`madlas_data`, `madlas_media`).
