@@ -10,3 +10,12 @@ services:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: 0.0.0.0
+      DATABASE_URL: file:/app/data/madlas.db
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+    volumes:
+      - madlas_data:/app/data
+      - madlas_media:/app/public/media
+
+volumes:
+  madlas_data:
+  madlas_media:
