@@ -20,5 +20,18 @@ export const Media: CollectionConfig = {
   upload: {
     staticDir: path.resolve(dirname, "../../public/media"),
     mimeTypes: ["image/*"],
+    displayPreview: true,
+    adminThumbnail: ({ doc }) => {
+      if (typeof doc?.thumbnailURL === "string" && doc.thumbnailURL) {
+        return doc.thumbnailURL;
+      }
+      if (typeof doc?.url === "string" && doc.url) {
+        return doc.url;
+      }
+      if (typeof doc?.filename === "string" && doc.filename) {
+        return `/api/media/file/${doc.filename}`;
+      }
+      return "";
+    },
   },
 };

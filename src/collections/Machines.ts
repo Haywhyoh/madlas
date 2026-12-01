@@ -8,7 +8,7 @@ export const Machines: CollectionConfig = {
   slug: "machines",
   admin: {
     useAsTitle: "name",
-    defaultColumns: ["name", "capacity", "order", "updatedAt"],
+    defaultColumns: ["images", "name", "capacity", "order", "updatedAt"],
     description: "Workshop hire machines shown on the homepage rentals section.",
   },
   access: {
@@ -56,6 +56,10 @@ export const Machines: CollectionConfig = {
       },
       admin: {
         description: "Optional. Leave empty to show the placeholder card.",
+        components: {
+          Cell: "/components/admin/MachineImagesCell#MachineImagesCell",
+          RowLabel: "/components/admin/MachineImageRowLabel#MachineImageRowLabel",
+        },
       },
       fields: [
         {
@@ -63,6 +67,7 @@ export const Machines: CollectionConfig = {
           type: "upload",
           relationTo: "media",
           required: true,
+          displayPreview: true,
         },
       ],
     },
