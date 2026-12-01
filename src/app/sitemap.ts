@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/site-config";
-import { blogPosts, projects, services } from "@/lib/data";
+import { projects, services } from "@/lib/data";
+import { getPosts } from "@/lib/cms/posts";
 import { serviceAreas } from "@/lib/service-areas";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const blogPosts = await getPosts();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteConfig.url, lastModified: now, changeFrequency: "weekly", priority: 1 },

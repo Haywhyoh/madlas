@@ -5,7 +5,9 @@ import { breadcrumbJsonLd, jsonLdScriptProps } from "@/lib/json-ld";
 import { PageHero } from "@/components/sections/page-hero";
 import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/icons/icon";
-import { blogPosts } from "@/lib/data";
+import { getPosts } from "@/lib/cms/posts";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Steel Fabrication Notes",
@@ -23,7 +25,9 @@ function formatDate(date: string) {
   });
 }
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPosts();
+
   return (
     <>
       <script
@@ -45,7 +49,7 @@ export default function BlogPage() {
       <section className="bg-cream py-8 sm:py-12">
         <Container>
           <div className="grid gap-6 lg:grid-cols-3">
-            {blogPosts.map((post) => (
+            {posts.map((post) => (
               <article
                 key={post.slug}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition hover:border-gold/40 hover:shadow-lg"

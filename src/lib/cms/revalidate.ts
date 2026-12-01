@@ -4,6 +4,7 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from "paylo
 const teamPaths = ["/", "/team", "/about"];
 const projectPaths = ["/", "/projects"];
 const machinePaths = ["/", "/services", "/contact"];
+const postPaths = ["/", "/blog"];
 
 function revalidate(paths: string[]) {
   try {
@@ -56,5 +57,25 @@ export const revalidateMachinesAfterDelete: CollectionAfterDeleteHook = ({
   doc,
 }) => {
   revalidate(machinePaths);
+  return doc;
+};
+
+export const revalidatePostsAfterChange: CollectionAfterChangeHook = ({
+  doc,
+}) => {
+  revalidate(postPaths);
+  if (doc?.slug) {
+    revalidatePath(`/blog/${doc.slug}`);
+  }
+  return doc;
+};
+
+export const revalidatePostsAfterDelete: CollectionAfterDeleteHook = ({
+  doc,
+}) => {
+  revalidate(postPaths);
+  if (doc?.slug) {
+    revalidatePath(`/blog/${doc.slug}`);
+  }
   return doc;
 };

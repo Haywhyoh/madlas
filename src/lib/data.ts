@@ -1210,6 +1210,8 @@ export type BlogPost = {
   date: string;
   readTime: string;
   author: string;
+  /** Lexical rich text from Payload; absent on static fallback posts. */
+  content?: unknown | null;
 };
 
 export const blogPosts: BlogPost[] = [

@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import {
+  blogPosts as staticPosts,
   projects as staticProjects,
   team as staticTeam,
   workshopMachines as staticMachines,
@@ -45,6 +46,11 @@ async function seed() {
   });
   const existingMachines = await payload.find({
     collection: "machines",
+    limit: 1,
+    overrideAccess: true,
+  });
+  const existingPosts = await payload.find({
+    collection: "posts",
     limit: 1,
     overrideAccess: true,
   });
@@ -171,6 +177,29 @@ async function seed() {
     console.log(`Seeded ${staticMachines.length} workshop machines.`);
   } else {
     console.log("Machines collection already has data — skipping.");
+  }
+
+  if (existingPosts.totalDocs === 0) {
+    console.log("Seeding blog posts...");
+    for (const [index, post] of staticPosts.entries()) {
+      await payload.create({
+        collection: "posts",
+        data: {
+          title: post.title,
+          slug: post.slug,
+          excerpt: post.excerpt,
+          category: post.category,
+          publishedAt: post.date,
+          readTime: post.readTime,
+          author: post.author,
+          order: index + 1,
+        },
+        overrideAccess: true,
+      });
+    }
+    console.log(`Seeded ${staticPosts.length} blog posts.`);
+  } else {
+    console.log("Posts collection already has data — skipping.");
   }
 
   console.log("Seed complete.");

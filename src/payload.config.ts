@@ -7,6 +7,7 @@ import { fileURLToPath } from "url";
 
 import { Machines } from "./collections/Machines";
 import { Media } from "./collections/Media";
+import { Posts } from "./collections/Posts";
 import { Projects } from "./collections/Projects";
 import { Team } from "./collections/Team";
 import { Users } from "./collections/Users";
@@ -25,7 +26,7 @@ export default buildConfig({
       titleSuffix: "— Madlas CMS",
     },
   },
-  collections: [Users, Media, Team, Projects, Machines],
+  collections: [Users, Media, Team, Projects, Machines, Posts],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: {

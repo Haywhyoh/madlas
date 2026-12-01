@@ -61,14 +61,15 @@ Editable in Payload admin:
 | **Team** | `/team`, homepage & about leadership strip |
 | **Projects** | `/projects`, homepage & services showcase (cover image, gallery photos, YouTube videos) |
 | **Machines** | Homepage workshop hire section |
+| **Blog Posts** | `/blog`, `/blog/[slug]`, homepage preview |
 | **Media** | Photos for team, projects, and machines |
 
-Other content (services, blog, FAQs, etc.) still lives in `src/lib/data.ts`.
+Other content (services, FAQs, etc.) still lives in `src/lib/data.ts`.
 
 ```bash
 npm run generate:types      # refresh src/payload-types.ts after schema changes
 npm run generate:importmap  # refresh admin import map after admin component changes
-npm run seed                # idempotent seed of team + projects + machines from static data
+npm run seed                # idempotent seed of team + projects + machines + posts from static data
 ```
 
 SQLite DB file: `data/madlas.db` (gitignored). Uploads: `public/media/`.

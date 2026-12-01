@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/icons/icon";
-import { blogPosts } from "@/lib/data";
+import type { BlogPost } from "@/lib/data";
 
 function formatDate(date: string) {
   return new Date(date).toLocaleDateString("en-US", {
@@ -13,8 +13,8 @@ function formatDate(date: string) {
   });
 }
 
-export function BlogPreview() {
-  const featured = blogPosts.slice(0, 3);
+export function BlogPreview({ posts }: { posts: BlogPost[] }) {
+  const featured = posts.slice(0, 3);
 
   return (
     <section className="bg-cream py-8 sm:py-12">

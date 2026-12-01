@@ -72,6 +72,7 @@ export interface Config {
     team: Team;
     projects: Project;
     machines: Machine;
+    posts: Post;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     team: TeamSelect<false> | TeamSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
     machines: MachinesSelect<false> | MachinesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -300,6 +302,58 @@ export interface Machine {
   createdAt: string;
 }
 /**
+ * Articles shown on /blog and the homepage preview.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * URL slug, e.g. why-mill-certification-matters → /blog/why-mill-certification-matters
+   */
+  slug: string;
+  /**
+   * Short summary shown on cards and used for SEO.
+   */
+  excerpt: string;
+  /**
+   * Short label on cards (e.g. Fabrication, How We Work).
+   */
+  category: string;
+  publishedAt: string;
+  /**
+   * Display string, e.g. "5 min read".
+   */
+  readTime: string;
+  author: string;
+  /**
+   * Full article body. If left empty, the site shows a short fallback template.
+   */
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Lower numbers appear first. Leave blank to sort by date.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -342,6 +396,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'machines';
         value: number | Machine;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -487,6 +545,23 @@ export interface MachinesSelect<T extends boolean = true> {
         image?: T;
         id?: T;
       };
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  category?: T;
+  publishedAt?: T;
+  readTime?: T;
+  author?: T;
+  content?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
