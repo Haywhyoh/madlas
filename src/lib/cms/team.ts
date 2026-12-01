@@ -5,21 +5,15 @@ import {
   team as staticTeam,
   type TeamMember,
 } from "@/lib/data";
+import type { Team as PayloadTeam } from "@/payload-types";
 import { getMediaUrl } from "./media";
 
-function mapTeamMember(doc: {
-  name: string;
-  role: string;
-  initials: string;
-  photo?: unknown;
-  imagePosition?: string | null;
-  featured?: boolean | null;
-}): TeamMember {
+function mapTeamMember(doc: PayloadTeam): TeamMember {
   return {
     name: doc.name,
     role: doc.role,
     initials: doc.initials,
-    image: getMediaUrl(doc.photo as Parameters<typeof getMediaUrl>[0]),
+    image: getMediaUrl(typeof doc.photo === "object" ? doc.photo : null),
     imagePosition: doc.imagePosition || undefined,
     featured: Boolean(doc.featured),
   };
@@ -40,7 +34,7 @@ export async function getTeamMembers(): Promise<TeamMember[]> {
       return staticTeam;
     }
 
-    return result.docs.map(mapTeamMember);
+    return result.docs.map((doc) => mapTeamMember(doc));
   } catch (error) {
     console.error("[cms] Failed to load team members, using static data:", error);
     return staticTeam;

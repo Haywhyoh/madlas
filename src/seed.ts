@@ -3,6 +3,9 @@ import { fileURLToPath } from "url";
 import { getPayload } from "payload";
 import config from "@payload-config";
 import { projects as staticProjects, team as staticTeam } from "./lib/data";
+import type { Project as PayloadProject } from "./payload-types";
+
+type ServiceSlug = PayloadProject["service"];
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -40,7 +43,7 @@ async function seed() {
   if (existingTeam.totalDocs === 0) {
     console.log("Seeding team members...");
     for (const [index, member] of staticTeam.entries()) {
-      let photoId: number | string | undefined;
+      let photoId: number | undefined;
 
       if (member.image) {
         try {
@@ -88,7 +91,7 @@ async function seed() {
         data: {
           title: project.title,
           slug: project.slug,
-          service: project.serviceSlug,
+          service: project.serviceSlug as ServiceSlug,
           category: project.category,
           location: project.location,
           year: project.year,
@@ -112,14 +115,15 @@ async function seed() {
       const doc = existing.docs[0];
       if (!doc) continue;
 
-      if (doc.service !== project.serviceSlug) {
+      const service = project.serviceSlug as ServiceSlug;
+      if (doc.service !== service) {
         await payload.update({
           collection: "projects",
           id: doc.id,
-          data: { service: project.serviceSlug },
+          data: { service },
           overrideAccess: true,
         });
-        console.log(`Linked ${project.slug} → ${project.serviceSlug}`);
+        console.log(`Linked ${project.slug} → ${service}`);
       }
     }
   }

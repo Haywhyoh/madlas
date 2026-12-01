@@ -1,20 +1,15 @@
 import { getPayload } from "payload";
 import config from "@payload-config";
-import { projects as staticProjects, type Project } from "@/lib/data";
+import {
+  projects as staticProjects,
+  type Project as SiteProject,
+} from "@/lib/data";
+import type { Project as PayloadProject } from "@/payload-types";
 import { getMediaUrl } from "./media";
 
-function mapProject(doc: {
-  title: string;
-  slug: string;
-  service?: string | null;
-  category: string;
-  location: string;
-  year: string;
-  summary: string;
-  image?: unknown;
-}): Project {
+function mapProject(doc: PayloadProject): SiteProject {
   const image =
-    getMediaUrl(doc.image as Parameters<typeof getMediaUrl>[0]) ||
+    getMediaUrl(typeof doc.image === "object" ? doc.image : null) ||
     "/images/tanker-trailer-red-side-landing-legs.jpg";
 
   const staticMatch = staticProjects.find((project) => project.slug === doc.slug);
@@ -31,7 +26,7 @@ function mapProject(doc: {
   };
 }
 
-export async function getProjects(): Promise<Project[]> {
+export async function getProjects(): Promise<SiteProject[]> {
   try {
     const payload = await getPayload({ config });
     const result = await payload.find({
@@ -46,7 +41,7 @@ export async function getProjects(): Promise<Project[]> {
       return staticProjects;
     }
 
-    return result.docs.map(mapProject);
+    return result.docs.map((doc) => mapProject(doc));
   } catch (error) {
     console.error("[cms] Failed to load projects, using static data:", error);
     return staticProjects;
@@ -55,7 +50,7 @@ export async function getProjects(): Promise<Project[]> {
 
 export async function getProjectsByService(
   serviceSlug: string,
-): Promise<Project[]> {
+): Promise<SiteProject[]> {
   try {
     const payload = await getPayload({ config });
     const result = await payload.find({
@@ -72,7 +67,7 @@ export async function getProjectsByService(
     });
 
     if (result.docs.length > 0) {
-      return result.docs.map(mapProject);
+      return result.docs.map((doc) => mapProject(doc));
     }
   } catch (error) {
     console.error(
@@ -84,7 +79,9 @@ export async function getProjectsByService(
   return staticProjects.filter((project) => project.serviceSlug === serviceSlug);
 }
 
-export async function getProjectBySlug(slug: string): Promise<Project | null> {
+export async function getProjectBySlug(
+  slug: string,
+): Promise<SiteProject | null> {
   try {
     const payload = await getPayload({ config });
     const result = await payload.find({

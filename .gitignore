@@ -46,4 +46,3 @@ next-env.d.ts
 /data/*.db-*
 /public/media/*
 !/public/media/.gitkeep
-src/payload-types.ts

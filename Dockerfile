@@ -18,11 +18,15 @@ COPY . .
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-# Placeholder secrets so `next build` can initialize Payload during build
-ENV PAYLOAD_SECRET=build-time-placeholder-secret
-ENV DATABASE_URL=file:./data/madlas.db
+# Build-time placeholders only (runtime values come from compose/env)
+ARG PAYLOAD_SECRET=build-time-placeholder-secret
+ARG DATABASE_URL=file:./data/madlas.db
+ENV PAYLOAD_SECRET=$PAYLOAD_SECRET
+ENV DATABASE_URL=$DATABASE_URL
 
-RUN mkdir -p data public/media && npm run build
+RUN mkdir -p data public/media \
+  && npx payload generate:types \
+  && npm run build
 
 FROM node:${NODE_VERSION} AS runner
 
