@@ -29,20 +29,18 @@ export const revalidateTeamAfterDelete: CollectionAfterDeleteHook = ({ doc }) =>
 export const revalidateProjectsAfterChange: CollectionAfterChangeHook = ({
   doc,
 }) => {
-  revalidate(projectPaths);
-  if (doc?.slug) {
-    revalidatePath(`/projects/${doc.slug}`);
-  }
+  const paths = [...projectPaths];
+  if (doc?.slug) paths.push(`/projects/${doc.slug}`);
+  revalidate(paths);
   return doc;
 };
 
 export const revalidateProjectsAfterDelete: CollectionAfterDeleteHook = ({
   doc,
 }) => {
-  revalidate(projectPaths);
-  if (doc?.slug) {
-    revalidatePath(`/projects/${doc.slug}`);
-  }
+  const paths = [...projectPaths];
+  if (doc?.slug) paths.push(`/projects/${doc.slug}`);
+  revalidate(paths);
   return doc;
 };
 
@@ -63,19 +61,17 @@ export const revalidateMachinesAfterDelete: CollectionAfterDeleteHook = ({
 export const revalidatePostsAfterChange: CollectionAfterChangeHook = ({
   doc,
 }) => {
-  revalidate(postPaths);
-  if (doc?.slug) {
-    revalidatePath(`/blog/${doc.slug}`);
-  }
+  const paths = [...postPaths];
+  if (doc?.slug) paths.push(`/blog/${doc.slug}`);
+  revalidate(paths);
   return doc;
 };
 
 export const revalidatePostsAfterDelete: CollectionAfterDeleteHook = ({
   doc,
 }) => {
-  revalidate(postPaths);
-  if (doc?.slug) {
-    revalidatePath(`/blog/${doc.slug}`);
-  }
+  const paths = [...postPaths];
+  if (doc?.slug) paths.push(`/blog/${doc.slug}`);
+  revalidate(paths);
   return doc;
 };

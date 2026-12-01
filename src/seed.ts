@@ -181,26 +181,41 @@ async function seed() {
 
   if (existingPosts.totalDocs === 0) {
     console.log("Seeding blog posts...");
-    for (const [index, post] of staticPosts.entries()) {
-      await payload.create({
-        collection: "posts",
-        data: {
-          title: post.title,
-          slug: post.slug,
-          excerpt: post.excerpt,
-          category: post.category,
-          publishedAt: post.date,
-          readTime: post.readTime,
-          author: post.author,
-          order: index + 1,
-        },
-        overrideAccess: true,
-      });
-    }
-    console.log(`Seeded ${staticPosts.length} blog posts.`);
   } else {
-    console.log("Posts collection already has data — skipping.");
+    console.log("Posts collection has data — syncing missing slugs...");
   }
+
+  let createdPosts = 0;
+  for (const [index, post] of staticPosts.entries()) {
+    const existing = await payload.find({
+      collection: "posts",
+      limit: 1,
+      where: { slug: { equals: post.slug } },
+      overrideAccess: true,
+    });
+    if (existing.docs[0]) continue;
+
+    await payload.create({
+      collection: "posts",
+      data: {
+        title: post.title,
+        slug: post.slug,
+        excerpt: post.excerpt,
+        category: post.category,
+        publishedAt: post.date,
+        readTime: post.readTime,
+        author: post.author,
+        order: index + 1,
+      },
+      overrideAccess: true,
+    });
+    createdPosts += 1;
+  }
+  console.log(
+    createdPosts > 0
+      ? `Seeded ${createdPosts} blog posts.`
+      : "All static blog posts already exist — skipping.",
+  );
 
   console.log("Seed complete.");
   process.exit(0);

@@ -131,7 +131,7 @@ export default async function BlogPostPage({
           <div className="prose-content max-w-none">
             {showCmsBody ? (
               <>
-                <RichText data={post.content} />
+                <RichText data={post.content as SerializedEditorState} />
                 <div className="mt-8">
                   <Button href={whatsappUrl()}>Contact Our Team</Button>
                 </div>
