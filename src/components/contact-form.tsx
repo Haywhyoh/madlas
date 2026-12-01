@@ -2,10 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { Icon } from "@/components/icons/icon";
-import { services, workshopMachines } from "@/lib/data";
+import { services, type WorkshopMachine } from "@/lib/data";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
-export function ContactForm() {
+type ContactFormProps = {
+  machines: WorkshopMachine[];
+};
+
+export function ContactForm({ machines }: ContactFormProps) {
   const [status, setStatus] = useState<"idle" | "submitted">("idle");
   const [chatUrl, setChatUrl] = useState("");
 
@@ -131,7 +135,7 @@ export function ContactForm() {
               ))}
             </optgroup>
             <optgroup label="Rent a workshop machine">
-              {workshopMachines.map((machine) => (
+              {machines.map((machine) => (
                 <option key={machine.slug}>
                   {machine.name} ({machine.capacity})
                 </option>
