@@ -3,9 +3,9 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
-import { projects } from "@/lib/data";
+import type { Project } from "@/lib/data";
 
-export function ProjectsShowcase() {
+export function ProjectsShowcase({ projects }: { projects: Project[] }) {
   const featured = projects.slice(0, 4);
 
   return (

@@ -2,16 +2,16 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
-import { featuredTeam, type TeamMember } from "@/lib/data";
+import type { TeamMember } from "@/lib/data";
 
 export function Team({
-  members = featuredTeam,
+  members,
   eyebrow = "Our Leadership",
   title = "Meet the Team Behind Madlas Global",
   description = "The people who run fabrication, design, procurement, and site work for Madlas Global Investment Company.",
   showViewAll = false,
 }: {
-  members?: TeamMember[];
+  members: TeamMember[];
   eyebrow?: string;
   title?: string;
   description?: string;
