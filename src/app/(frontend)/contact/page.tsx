@@ -6,7 +6,10 @@ import { Container } from "@/components/ui/container";
 import { Icon } from "@/components/icons/icon";
 import { ContactForm } from "@/components/contact-form";
 import { MapEmbed } from "@/components/map-embed";
+import { getWorkshopMachines } from "@/lib/cms/machines";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "Request a Quote",
@@ -55,7 +58,9 @@ const contactCards = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const machines = await getWorkshopMachines();
+
   return (
     <>
       <script
@@ -101,7 +106,7 @@ export default function ContactPage() {
 
       <section className="bg-cream pb-20 sm:pb-28" id="location">
         <Container className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-          <ContactForm />
+          <ContactForm machines={machines} />
 
           <div className="flex flex-col gap-6">
             <div>
